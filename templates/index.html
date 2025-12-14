@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Healthcare Disease Prediction System</h1>
+            <p class="subtitle">Select your symptoms and get instant disease prediction</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Select Your Symptoms</h2>
+                <form id="symptomForm" method="POST" action="/predict">
+                    <div class="symptoms-grid" id="symptomsGrid">
+                        {% if symptoms %}
+                            {% for symptom in symptoms %}
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="{{ symptom }}">
+                                <span>{{ symptom.replace('_', ' ').title() }}</span>
+                            </label>
+                            {% endfor %}
+                        {% else %}
+                            <p class="error">Symptoms list not loaded. Please train the model first.</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="predictBtn">
+                            🔍 Predict Disease
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="clearSelection()">
+                            🗑️ Clear Selection
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2>Prediction Result</h2>
+                <div id="resultContent"></div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ How to Use</h3>
+            <ul>
+                <li>Select all symptoms you are experiencing</li>
+                <li>Click "Predict Disease" to get instant prediction</li>
+                <li>The system will show the most likely disease and top 3 predictions</li>
+                <li>This is for informational purposes only - consult a doctor for medical advice</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
